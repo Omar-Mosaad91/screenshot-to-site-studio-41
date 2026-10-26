@@ -27,7 +27,7 @@ export function Logo() {
   );
 }
 
-function NavList({ onNavigate }: { onNavigate?: () => void }) {
+function NavList({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   const { t } = useI18n();
   const path = useRouterState({ select: (s) => s.location.pathname });
   return (
@@ -47,7 +47,7 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarBody({ onNavigate }: { onNavigate?: (() => void) | undefined }) {
   const { lang, setLang, t } = useI18n();
   return (
     <div className="flex h-full flex-col gap-6 p-4">

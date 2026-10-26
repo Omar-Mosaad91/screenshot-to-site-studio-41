@@ -5,7 +5,7 @@
  * shapes are intentionally left undefined — fill them in to match your
  * existing FastAPI routes. No secrets belong in this file.
  */
-export const API_BASE_URL: string | undefined = import.meta.env.VITE_API_BASE_URL || undefined;
+export const API_BASE_URL: string | undefined = import.meta.env["VITE_API_BASE_URL"] || undefined;
 
 export const isBackendConnected = () => Boolean(API_BASE_URL);
 

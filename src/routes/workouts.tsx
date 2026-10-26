@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarDays, Clock, Sparkles as _unused, Wand2 } from "lucide-react";
+import { CalendarDays, Clock, Wand2 } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader, Panel, DemoBadge } from "@/components/coach/ui-kit";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,6 @@ import { isBackendConnected } from "@/lib/api";
 import { weeklyPlan } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 
-void _unused;
 
 export const Route = createFileRoute("/workouts")({
   head: () => ({
