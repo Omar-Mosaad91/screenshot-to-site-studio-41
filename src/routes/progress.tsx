@@ -55,7 +55,7 @@ function Progress() {
         <Panel title="Weight" className="lg:col-span-2" action={
           <div className="flex rounded-lg bg-muted p-0.5 text-xs">{(["1M", "3M"] as const).map((r) => <button key={r} onClick={() => setRange(r)} className={cn("rounded-md px-3 py-1", r === range && "bg-card text-primary")}>{r}</button>)}</div>}>
           <div className="h-64">
-            <ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={shown}>
                 <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity={0.4} /><stop offset="100%" stopColor="var(--primary)" stopOpacity={0} /></linearGradient></defs>
                 <CartesianGrid stroke="var(--border)" vertical={false} />

@@ -56,7 +56,7 @@ export function MacroBar({ label, value, max, colorClass }: { label: string; val
   return (
     <div>
       <div className="mb-1.5 flex justify-between text-sm">
-        <span className="text-muted-foreground">{label}</span>
+        <span className="me-2 text-muted-foreground">{label}</span>
         <span className="font-medium tabular-nums">{value}<span className="text-muted-foreground">/{max}g</span></span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-muted">

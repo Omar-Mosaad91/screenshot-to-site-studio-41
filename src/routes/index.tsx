@@ -86,7 +86,7 @@ function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-5">
         <Panel title={t("weekly")} className="lg:col-span-3">
           <div className="h-56">
-            <ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={demoWeek}>
                 <XAxis dataKey="day" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 12 }} />
