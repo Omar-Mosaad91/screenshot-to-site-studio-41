@@ -62,7 +62,7 @@ function Progress() {
                 <XAxis dataKey="date" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} />
                 <YAxis domain={["dataMin - 1", "dataMax + 1"]} stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} width={36} />
                 <Tooltip contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 12 }} />
-                <Area type="monotone" dataKey="kg" stroke="var(--primary)" strokeWidth={2.5} fill="url(#w)" />
+                <Area isAnimationActive={false} type="monotone" dataKey="kg" stroke="var(--primary)" strokeWidth={2.5} fill="url(#w)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
