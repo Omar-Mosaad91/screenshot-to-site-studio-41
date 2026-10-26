@@ -90,7 +90,7 @@ function Dashboard() {
               <BarChart data={demoWeek}>
                 <XAxis dataKey="day" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 12 }} />
-                <Bar dataKey="calories" fill="var(--primary)" radius={[8, 8, 0, 0]} />
+                <Bar isAnimationActive={false} dataKey="calories" fill="var(--primary)" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
