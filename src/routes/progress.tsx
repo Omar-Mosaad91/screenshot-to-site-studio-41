@@ -31,12 +31,12 @@ function Progress() {
   const [kg, setKg] = useState("");
   const [range, setRange] = useState<"1M" | "3M">("3M");
   const shown = range === "1M" ? data.slice(-3) : data;
-  const change = (data[data.length - 1].kg - data[0].kg).toFixed(1);
+  const change = (data[data.length - 1]!.kg - data[0]!.kg).toFixed(1);
 
   const add = (e: React.FormEvent) => {
     e.preventDefault();
     const v = parseFloat(kg);
-    if (!v || v < 30 || v > 300) return toast.error("Enter a weight between 30 and 300 kg.");
+    if (!v || v < 30 || v > 300) { toast.error("Enter a weight between 30 and 300 kg."); return; }
     setData((d) => [...d, { date: new Date().toLocaleDateString("en", { month: "short", day: "numeric" }), kg: v }]);
     setKg("");
     toast.success("Weight added (preview only).");
@@ -46,7 +46,7 @@ function Progress() {
     <div>
       <PageHeader title={t("progress")} subtitle={`Goal: ${demoUser.targetKg} kg`} action={<DemoBadge />} />
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        {[{ i: TrendingDown, l: "Change", v: `${change} kg` }, { i: Flame, l: "Workout streak", v: "9 days" }, { i: Target, l: "To goal", v: `${(data[data.length - 1].kg - demoUser.targetKg).toFixed(1)} kg` }].map((s) => (
+        {[{ i: TrendingDown, l: "Change", v: `${change} kg` }, { i: Flame, l: "Workout streak", v: "9 days" }, { i: Target, l: "To goal", v: `${(data[data.length - 1]!.kg - demoUser.targetKg).toFixed(1)} kg` }].map((s) => (
           <Panel key={s.l}><div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-secondary text-primary"><s.i className="h-5 w-5" /></div><div><p className="text-sm text-muted-foreground">{s.l}</p><p className="font-display text-xl font-semibold">{s.v}</p></div></div></Panel>
         ))}
       </div>

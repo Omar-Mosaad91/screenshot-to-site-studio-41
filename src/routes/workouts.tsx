@@ -36,12 +36,12 @@ function Workouts() {
   const [equipment, setEquipment] = useState<string[]>(["Dumbbells"]);
   const [days, setDays] = useState([4]);
   const [submitting, setSubmitting] = useState(false);
-  const day = weeklyPlan[selected];
+  const day = weeklyPlan[selected]!;
   const totalMin = weeklyPlan.reduce((a, d) => a + d.duration, 0);
 
   const generate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!goal || !level || equipment.length === 0) return toast.error("Please complete goal, level and equipment.");
+    if (!goal || !level || equipment.length === 0) { toast.error("Please complete goal, level and equipment."); return; }
     setSubmitting(true);
     await new Promise((r) => setTimeout(r, 600));
     setSubmitting(false);

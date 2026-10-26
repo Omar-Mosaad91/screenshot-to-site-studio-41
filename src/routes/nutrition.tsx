@@ -37,7 +37,7 @@ function Nutrition() {
   const tot = (k: "calories" | "protein" | "carbs" | "fat") => meals.reduce((a, m) => a + m[k], 0);
 
   const save = () => {
-    if (!form.name || !form.calories) return toast.error("Add a meal name and calories.");
+    if (!form.name || !form.calories) { toast.error("Add a meal name and calories."); return; }
     const now = new Date();
     setMeals((p) => [...p, { id: crypto.randomUUID(), name: form.name, type: form.type, time: `${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`, calories: +form.calories, protein: +form.protein || 0, carbs: +form.carbs || 0, fat: +form.fat || 0 }]);
     setForm(blank); setPhoto(null); setReview(false);
@@ -46,7 +46,7 @@ function Nutrition() {
 
   const onFile = (f?: File) => {
     if (!f) return;
-    if (!f.type.startsWith("image/")) return toast.error("Please choose an image file.");
+    if (!f.type.startsWith("image/")) { toast.error("Please choose an image file."); return; }
     setPhoto(URL.createObjectURL(f)); setReview(false);
   };
 

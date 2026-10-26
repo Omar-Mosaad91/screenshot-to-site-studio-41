@@ -23,7 +23,7 @@ const sum = (k: "calories" | "protein" | "carbs" | "fat") => demoMeals.reduce((a
 function Dashboard() {
   const { t } = useI18n();
   const eaten = sum("calories");
-  const today = weeklyPlan[0];
+  const today = weeklyPlan[0]!;
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-3xl border border-border bg-hero p-6 md:p-8 animate-rise">
